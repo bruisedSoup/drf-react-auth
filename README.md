@@ -1,16 +1,53 @@
-# React + Vite
+# React Items Management Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a React-based frontend application built with Vite, designed to interact with a Django REST Framework backend for item management and JWT authentication.
 
-Currently, two official plugins are available:
+## Tech Stack
+- **Framework**: React 19+
+- **Build Tool**: Vite
+- **Styling**: CSS (Vanilla)
+- **HTTP Client**: Fetch API
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Project Structure
+```text
+frontend/
+├── src/
+│   ├── App.jsx          # Main component with authentication and CRUD logic
+│   ├── main.jsx         # Application entry point
+│   ├── App.css          # Styles for the UI
+│   └── index.css        # Global styles
+├── index.html           # HTML template
+├── package.json         # Dependencies and scripts
+└── vite.config.js       # Vite configuration
+```
 
-## React Compiler
+## Setup and Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Prerequisites**
+- Node.js 18+
+- NPM
 
-## Expanding the ESLint configuration
+**Step 1 — Clone the repository**
+```powershell
+git clone https://github.com/bruisedSoup/drf-react-auth.git
+cd drf-react-auth
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Step 2 — Install dependencies**
+```powershell
+npm install
+```
+
+**Step 3 — Run the development server**
+```powershell
+npm run dev
+```
+
+The application will be available at: `http://localhost:5173`
+
+## Backend Requirement
+This frontend requires a running instance of the **Django Items API**.
+Ensure the backend is running at `http://127.0.0.1:8000`.
+
+Backend Repository: [drf-items-api](https://github.com/bruisedSoup/drf-items-api)
+
