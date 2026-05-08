@@ -49,5 +49,5 @@ The application will be available at: `http://localhost:5173`
 This frontend requires a running instance of the **Django Items API**.
 Ensure the backend is running at `http://127.0.0.1:8000`.
 
-Backend Repository: [drf-items-api](https://github.com/bruisedSoup/drf-items-api)
+Backend Repository: [drf-items-api](https://github.com/bruisedSoup/drf-jwt-crud-api)
 
