@@ -19,7 +19,7 @@ export default function App() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [token, setToken] = useState(null);
-  const [user, setUser] = useState(null);   // { username, role, is_staff, is_superuser }
+  const [user, setUser] = useState(null);
   const [items, setItems] = useState([]);
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
@@ -39,7 +39,7 @@ export default function App() {
   const login = async () => {
     clear();
     try {
-      const res = await fetch(`${API_BASE}/token/`, {
+      const res = await fetch(`${API_BASE}/auth/jwt/create/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password }),
@@ -49,8 +49,9 @@ export default function App() {
 
       setToken(data.access);
 
-      // Immediately fetch current user role
-      const meRes = await fetch(`${API_BASE}/me/`, { headers: { Authorization: `Bearer ${data.access}` } });
+      const meRes = await fetch(`${API_BASE}/me/`, {
+        headers: { Authorization: `Bearer ${data.access}` }
+      });
       const meData = await meRes.json();
       setUser(meData);
       setStatus(`Logged in as "${meData.username}" — role: ${meData.role}`);
@@ -62,7 +63,7 @@ export default function App() {
     setStatus("Logged out."); setError("");
   };
 
-  // ─── Items ───────────────────────────────────────────────────────────────
+  // ─── Items 
   const fetchItems = async () => {
     clear();
     try {
